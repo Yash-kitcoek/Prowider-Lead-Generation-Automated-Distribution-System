@@ -2,6 +2,8 @@
 
 Prowider is a transactional lead distribution demo built with Next.js, PostgreSQL and Prisma. Its allocation engine enforces mandatory recipients, persistent round-robin fairness, monthly quotas and all-or-nothing assignment. Payment webhooks are HMAC-verified and idempotent, and notifications go through a retryable outbox.
 
+**Live demo:** https://prowider-lead-distribution-ashy.vercel.app
+
 | Page | Access | Purpose |
 | --- | --- | --- |
 | `/request-service` | Public | Customer enquiry form |
@@ -101,6 +103,19 @@ Results on 22 December 2026 (Windows 11, Node.js 24.18, PostgreSQL 18, local):
 | New database client and reloaded modules | Rotation continues where it stopped |
 | Failed notifications, then retry | Same 3 assignments, same 3 jobs, all sent |
 | Six notification workers at once | Each job sent once |
+
+Checked on the live site on 22 December 2026:
+
+| Request | Result |
+| --- | --- |
+| Public pages and `/api/health` | 200, database up |
+| First Service 1 enquiry | 201, sent to Providers 1, 2, 3 |
+| Same enquiry again | 409 |
+| Same mobile, Service 3 | 201, sent to Providers 1, 2, 4 |
+| Empty enquiry | 422 with a message per field |
+| `/dashboard` and `/test-tools` without login | Redirected to the login page |
+| Nine admin and scheduler API calls without login | 401 |
+| Webhook with a forged signature | 401 |
 
 ## Deployment
 
