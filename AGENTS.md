@@ -22,5 +22,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - All allocation goes through `src/lib/allocation/allocate.ts`. Keep its lock order: RotationState, Lead, Provider, ProviderQuotaPeriod.
 - Payments lock Payment, Provider, ProviderQuotaPeriod. Only the signed webhook may activate a subscription.
 - No network calls inside a transaction. Retrying a notification must never touch `LeadAssignment`.
-- Every admin route calls `requireAdmin`. Never log full mobile numbers, signatures or secrets.
+- Every admin route calls `requireAdmin`. `/api/auth/demo` is deliberately open for this demo. Never log full mobile numbers, signatures or secrets.
 - Before finishing: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run test:e2e`.

@@ -1,4 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { POST as demoLogin } from "@/app/api/auth/demo/route";
 import { POST as login } from "@/app/api/auth/login/route";
 import { POST as logout } from "@/app/api/auth/logout/route";
 import { GET as dashboardLeads } from "@/app/api/dashboard/leads/route";
@@ -112,6 +113,14 @@ describe("login", () => {
     expect(await call(dashboardProviders, "/api/dashboard/providers")).toMatchObject({ status: 200 });
     await call(logout, "/api/auth/logout", {});
     expect(await call(dashboardProviders, "/api/dashboard/providers")).toMatchObject({ status: 401 });
+  });
+
+  it("lets a visitor in as demo admin, but not from another site", async () => {
+    const evil = await call(demoLogin, "/api/auth/demo", {}, { origin: "https://evil.example" });
+    expect(evil).toMatchObject({ status: 403 });
+    expect(cookieJar.size).toBe(0);
+    expect(await call(demoLogin, "/api/auth/demo", {})).toMatchObject({ status: 200, data: { role: "ADMIN" } });
+    expect(await call(dashboardProviders, "/api/dashboard/providers")).toMatchObject({ status: 200 });
   });
 
   it("gives the same answer for a wrong password and an unknown email", async () => {

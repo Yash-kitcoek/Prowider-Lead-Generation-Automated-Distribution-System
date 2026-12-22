@@ -1,5 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { ADMIN } from "../../playwright.config";
 
 // Set SCREENSHOTS=1 to refresh the README images from the running app.
 async function screenshot(page: Page, name: string) {
@@ -8,9 +7,7 @@ async function screenshot(page: Page, name: string) {
 
 async function logIn(page: Page) {
   await page.goto("/admin/login");
-  await page.getByLabel("Email").fill(ADMIN.email);
-  await page.getByLabel("Password").fill(ADMIN.password);
-  await page.getByRole("button", { name: "Log in" }).click();
+  await page.getByRole("button", { name: "Log in as demo admin" }).click();
   await expect(page.getByRole("heading", { name: "Provider dashboard" })).toBeVisible();
 }
 

@@ -3,12 +3,22 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { prisma } from "./db";
 import { AppError } from "./errors";
-import { readSessionToken, SESSION_COOKIE } from "./session";
+import { createSessionToken, readSessionToken, SESSION_COOKIE, SESSION_SECONDS } from "./session";
 
 /** The role always comes from the database, never from the cookie or the request. */
 async function currentUser() {
   const userId = readSessionToken((await cookies()).get(SESSION_COOKIE)?.value);
   return userId ? prisma.user.findUnique({ where: { id: userId } }) : null;
+}
+
+export async function startSession(userId: string) {
+  (await cookies()).set(SESSION_COOKIE, createSessionToken(userId), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: SESSION_SECONDS,
+  });
 }
 
 export async function requireAdminPage() {

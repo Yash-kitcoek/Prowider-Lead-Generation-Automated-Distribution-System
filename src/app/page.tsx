@@ -10,12 +10,12 @@ const PAGES = [
   {
     href: "/dashboard",
     title: "Provider dashboard",
-    text: "Quotas, subscriptions and received leads for all eight providers, updated live. Admin login.",
+    text: "Quotas, subscriptions and received leads for all eight providers, updated live.",
   },
   {
     href: "/test-tools",
     title: "Test tools",
-    text: "Concurrent leads, payment webhooks, notification failures and database checks. Admin login.",
+    text: "Concurrent leads, payment webhooks, notification failures and database checks.",
   },
 ];
 

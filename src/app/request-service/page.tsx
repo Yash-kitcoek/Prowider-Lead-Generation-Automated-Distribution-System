@@ -9,6 +9,9 @@ export default function RequestServicePage() {
       <div>
         <h1 className="text-2xl font-bold">Request a service</h1>
         <p className="mt-1 text-slate-600">We will share your enquiry with three matching providers.</p>
+        <p className="mt-1 text-sm text-slate-600">
+          This is a public demo. Please use made-up details, because every visitor can see submitted enquiries.
+        </p>
       </div>
       <EnquiryForm />
     </div>

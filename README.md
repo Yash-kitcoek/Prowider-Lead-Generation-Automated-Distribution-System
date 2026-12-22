@@ -7,8 +7,8 @@ Prowider is a transactional lead distribution demo built with Next.js, PostgreSQ
 | Page | Access | Purpose |
 | --- | --- | --- |
 | `/request-service` | Public | Customer enquiry form |
-| `/dashboard` | Admin | Quotas, subscriptions and leads of all eight providers, refreshed every 4 seconds |
-| `/test-tools` | Admin | Concurrent leads, webhook simulation, retries and live database checks |
+| `/dashboard` | Demo admin | Quotas, subscriptions and leads of all eight providers, refreshed every 4 seconds |
+| `/test-tools` | Demo admin | Concurrent leads, webhook simulation, retries and live database checks |
 
 More detail: [architecture and design decisions](docs/ARCHITECTURE.md), [API reference](docs/API.md).
 
@@ -59,7 +59,11 @@ The seed creates 3 services and 8 providers. **All eight start active, with an a
 
 ### Admin login
 
-Log in at `/admin/login` with the `ADMIN_EMAIL` and `ADMIN_PASSWORD` used for the seed. Evaluators of the hosted demo receive the login separately; it is not in this repository. To change the password, set a new `ADMIN_PASSWORD` and run the seed again.
+Open `/admin/login` and choose **Log in as demo admin**. No email or password is needed.
+
+This is for testing only: it lets any visitor use the test tools and read submitted enquiries, so use made-up details. A real service would require credentials. The password login already exists as `POST /api/auth/login`, using the `ADMIN_EMAIL` and `ADMIN_PASSWORD` from the seed. To go live, delete `src/app/api/auth/demo` and put a password form on the login page.
+
+Everything behind the button is still protected: pages and admin APIs refuse requests without a signed session, and only a correctly signed webhook can activate a subscription.
 
 ## Try the hard cases
 
@@ -89,7 +93,7 @@ Results on 22 December 2026 (Windows 11, Node.js 24.18, PostgreSQL 18, local):
 | Check | Result |
 | --- | --- |
 | Lint, type check, production build | Passed |
-| Unit and integration tests | 117 passed, 0 failed, 0 skipped |
+| Unit and integration tests | 118 passed, 0 failed, 0 skipped |
 | Browser tests against the production build | 5 passed, 0 failed, 0 skipped |
 
 | Scenario covered | Observed |
@@ -139,5 +143,6 @@ The app runs on any Next.js host with PostgreSQL. `vercel.json` is set up for Ve
 - **Automatic retries need a trigger.** Due jobs are processed after each new lead, by the daily cron job in `vercel.json`, or by hand in the test tools.
 - **Only Indian mobile numbers** are accepted.
 - **Rate limits trust `x-forwarded-for`.** Vercel sets it. Behind another proxy, make sure clients cannot.
+- **Open demo login.** Anyone can become the demo admin. See [Admin login](#admin-login).
 - **One admin role.** Providers have no login of their own.
 - **Pending leads are retried by an admin**, not automatically after a renewal.

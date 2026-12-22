@@ -98,6 +98,7 @@ Failed jobs wait 30 s, 60 s, 120 s and so on, plus up to 20% jitter. After five 
 
 ## Security
 
+- **Demo login.** `/api/auth/demo` gives any visitor an admin session, so evaluators need no credentials. Remove it before real use; the password login behind it stays.
 - Passwords use scrypt. The session cookie is signed, `HttpOnly`, `SameSite=Lax`, `Secure` in production, and lasts 8 hours. The role is read from the database on each request.
 - Every admin API checks the session on the server. Mutations must also have a matching `Origin` header.
 - Public enquiries are limited to 60 per minute per IP address and logins to 10, counted in PostgreSQL. Only a keyed hash of the address is stored.

@@ -34,7 +34,9 @@ Errors: 409 `DUPLICATE_ENQUIRY`, 429 `RATE_LIMITED`.
 
 200 `{ "database": "up" }` or 503 `DATABASE_UNAVAILABLE`.
 
-### `POST /api/auth/login`, `POST /api/auth/logout`
+### `POST /api/auth/demo`, `POST /api/auth/login`, `POST /api/auth/logout`
+
+`POST /api/auth/demo` takes no credentials and starts an admin session. It exists for this demo only, and the login page uses it. Errors: 403 `CROSS_ORIGIN`, 429 `RATE_LIMITED`.
 
 Login body: `{ "email": "…", "password": "…" }`. Sets the session cookie. Errors: 401 `INVALID_CREDENTIALS`, 403 `CROSS_ORIGIN`, 429 `RATE_LIMITED`.
 
