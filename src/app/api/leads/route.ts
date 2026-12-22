@@ -6,7 +6,7 @@ import { enforceRateLimit } from "@/lib/rate-limit";
 import { leadSchema } from "@/lib/validation";
 
 export const POST = route(async (request) => {
-  await enforceRateLimit(request, "lead", 10);
+  await enforceRateLimit(request, "lead", 60);
   const result = await submitLead(await readBody(request, leadSchema));
   // Runs after the response is sent; a failed delivery stays in the outbox.
   after(() => processOutbox());

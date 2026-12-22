@@ -90,8 +90,8 @@ describe("public API", () => {
     const send = (ip: string) => call(createLead, "/api/leads", {}, { "x-forwarded-for": ip });
     // A minute can roll over mid-test, so allow for one fresh window.
     const statuses = [];
-    for (let index = 0; index < 21; index++) statuses.push((await send("203.0.113.1")).status);
-    expect(statuses[0]).toBe(422);
+    for (let index = 0; index < 121; index++) statuses.push((await send("203.0.113.1")).status);
+    expect(statuses.slice(0, 20)).toEqual(Array(20).fill(422));
     expect(statuses).toContain(429);
     expect((await send("203.0.113.2")).status).toBe(422);
     expect(JSON.stringify(await prisma.rateLimit.findMany())).not.toContain("203.0.113");

@@ -100,6 +100,6 @@ Failed jobs wait 30 s, 60 s, 120 s and so on, plus up to 20% jitter. After five 
 
 - Passwords use scrypt. The session cookie is signed, `HttpOnly`, `SameSite=Lax`, `Secure` in production, and lasts 8 hours. The role is read from the database on each request.
 - Every admin API checks the session on the server. Mutations must also have a matching `Origin` header.
-- Public enquiries and logins are limited to 10 per minute per IP address, counted in PostgreSQL. Only a keyed hash of the address is stored.
+- Public enquiries are limited to 60 per minute per IP address and logins to 10, counted in PostgreSQL. Only a keyed hash of the address is stored.
 - Bodies are limited to 16 KB and validated with Zod.
 - Logs and audit entries contain ids and masked mobile numbers only.
