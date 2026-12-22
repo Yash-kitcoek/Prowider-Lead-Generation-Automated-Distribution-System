@@ -116,6 +116,13 @@ Checked on the live site on 22 December 2026:
 | `/dashboard` and `/test-tools` without login | Redirected to the login page |
 | Nine admin and scheduler API calls without login | 401 |
 | Webhook with a forged signature | 401 |
+| 20 mixed leads at once | 15 allocated, 5 pending because Provider 1 reached 10. Every database check passed. |
+| 10 duplicates at once | 1 saved, 9 rejected |
+| Service 2 lead while Provider 5 is inactive | Pending with zero assignments |
+| Failed payment | Quota unchanged |
+| One successful webhook delivered three times | Applied once, Provider 1 went from 10 used to 0 |
+| Retry of 7 pending leads | 6 allocated, 1 still pending because Provider 4 reached 10 |
+| 3 failed notifications, then retry | All 3 sent, database checks still pass |
 
 ## Deployment
 
